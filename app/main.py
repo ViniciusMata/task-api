@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 
+from app.core.config import settings
+
 app = FastAPI(
     title="Task API",
     description="API para gestão de tarefas",
@@ -10,5 +12,7 @@ app = FastAPI(
 @app.get("/")
 def home():
     return {
-        "message": "Bem-vindo à Task API!"
+        "message": "Bem-vindo à Task API!",
+        "app": settings.APP_NAME,
+        "version": settings.APP_VERSION
     }
